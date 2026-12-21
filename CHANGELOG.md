@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [0.1.0-preview.3.0.0] — 2026-12-21
 
 ### Changed
 - **Breaking:** every hash value changes, because `Pure.RelationalSchema.HashCodes` 4.0.0 hashes strings as UTF-16LE, prefixes aggregates with their type and keeps the column order of indexes and foreign keys. Hashes you stored with an earlier version no longer match: recompute them.
