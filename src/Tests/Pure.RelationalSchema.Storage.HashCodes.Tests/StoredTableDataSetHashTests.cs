@@ -57,6 +57,23 @@ public sealed record StoredTableDataSetHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IStoredTableDataSet dataset = new FakeTableDataset();
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new StoredTableDataSetHash(dataset).Equals(new StoredTableDataSetHash(dataset))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new StoredTableDataSetHash(new FakeTableDataset()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

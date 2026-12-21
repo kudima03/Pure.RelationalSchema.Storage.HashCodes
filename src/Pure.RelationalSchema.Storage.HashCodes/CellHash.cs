@@ -46,6 +46,11 @@ public sealed record CellHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(CellHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

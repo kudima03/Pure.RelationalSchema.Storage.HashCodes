@@ -57,6 +57,11 @@ public sealed record StoredSchemaDataSetHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(StoredSchemaDataSetHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

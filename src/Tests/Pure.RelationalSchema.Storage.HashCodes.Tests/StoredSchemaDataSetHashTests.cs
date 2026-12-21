@@ -1,4 +1,5 @@
 using System.Collections;
+using Pure.RelationalSchema.Storage.Abstractions;
 using Pure.RelationalSchema.Storage.HashCodes.Tests.Fakes;
 
 namespace Pure.RelationalSchema.Storage.HashCodes.Tests;
@@ -27,6 +28,23 @@ public sealed record StoredSchemaDataSetHashTests
         }
 
         Assert.Equal(32, count);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IStoredSchemaDataSet dataset = new FakeSchemaDataset();
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new StoredSchemaDataSetHash(dataset).Equals(new StoredSchemaDataSetHash(dataset))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new StoredSchemaDataSetHash(new FakeSchemaDataset()).Equals(new object())
+        );
     }
 
     [Fact]

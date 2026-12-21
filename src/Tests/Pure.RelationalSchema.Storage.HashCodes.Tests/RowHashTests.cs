@@ -121,6 +121,23 @@ public sealed record RowHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IRow row = new Row(new Dictionary<IColumn, ICell>());
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RowHash(row).Equals(new RowHash(row))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RowHash(new Row(new Dictionary<IColumn, ICell>())).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

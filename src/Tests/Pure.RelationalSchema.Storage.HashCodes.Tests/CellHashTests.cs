@@ -1,5 +1,6 @@
 using System.Collections;
 using Pure.Primitives.String;
+using Pure.RelationalSchema.Storage.Abstractions;
 using String = Pure.Primitives.String.String;
 
 namespace Pure.RelationalSchema.Storage.HashCodes.Tests;
@@ -37,6 +38,23 @@ public sealed record CellHashTests
         }
 
         Assert.Equal(32, count);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ICell cell = new Cell(new EmptyString());
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CellHash(cell).Equals(new CellHash(cell))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CellHash(new Cell(new EmptyString())).Equals(new object())
+        );
     }
 
     [Fact]
