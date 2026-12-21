@@ -34,7 +34,7 @@ public sealed record RowHashTests
         ];
 
         Assert.Equal(
-            "4BE7E929C917E2D1B7E2F8193E667EE50C1877F73BB22EBC792F1C20363BAA33",
+            "3C9A454E80B8F43A4AFB6B386C3AC3ADAC263A0E718C8898B7443A5D3962FC04",
             Convert.ToHexString(
                 [
                     .. new RowHash(
@@ -76,7 +76,7 @@ public sealed record RowHashTests
         ];
 
         Assert.Equal(
-            "4BE7E929C917E2D1B7E2F8193E667EE50C1877F73BB22EBC792F1C20363BAA33",
+            "3C9A454E80B8F43A4AFB6B386C3AC3ADAC263A0E718C8898B7443A5D3962FC04",
             Convert.ToHexString(
                 [
                     .. new RowHash(
@@ -98,7 +98,7 @@ public sealed record RowHashTests
     public void DeterminedOnEmpty()
     {
         Assert.Equal(
-            "B12BB80EC5C589B317C568BA69253D732E0206DB93ED24D42EEF1CDA51478FF8",
+            "39B1B070CA60E4A69A7BD75A2B805F3069A7FBE7CD2999B12FD00D3568583CC4",
             Convert.ToHexString(
                 [.. new RowHash(new Row(new Dictionary<IColumn, ICell>()))]
             )
@@ -118,6 +118,23 @@ public sealed record RowHashTests
         }
 
         Assert.Equal(32, count);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        IRow row = new Row(new Dictionary<IColumn, ICell>());
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RowHash(row).Equals(new RowHash(row))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RowHash(new Row(new Dictionary<IColumn, ICell>())).Equals(new object())
+        );
     }
 
     [Fact]

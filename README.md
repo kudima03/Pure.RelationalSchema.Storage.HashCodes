@@ -9,7 +9,7 @@ Deterministic hash code implementations for relational schema storage types in t
 
 ## Overview
 
-`Pure.RelationalSchema.Storage.HashCodes` provides deterministic, SHA-256-based hash records for the core storage data types: cells, rows, table datasets, and schema datasets. These hashes are used as dictionary keys and for equality checks when reconstructing stored schema data sets during deserialization or projection.
+`Pure.RelationalSchema.Storage.HashCodes` provides deterministic, SHA-256-based hash records for the core storage data types: cells, rows, table datasets, and schema datasets. A hash is a sequence of 32 bytes: to find out whether two values are the same, compare their hashes with `SequenceEqual`.
 
 ## Hash Types
 
@@ -22,7 +22,23 @@ Deterministic hash code implementations for relational schema storage types in t
 
 All types are `sealed record` implementing `IDeterminedHash` and `IEnumerable<byte>`. Each type embeds a unique 16-byte domain prefix before hashing to prevent cross-type collisions.
 
+`Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`, so a hash cannot be used as a dictionary key or compared with `==`.
+
+## Ordering rules
+
+| Part | Order |
+|------|-------|
+| Cells of a row | Ignored |
+| Rows of a table dataset | Ignored (a repeated row counts twice) |
+| Columns and indexes of a table | Ignored |
+| Columns of an index | Significant |
+| Tables and foreign keys of a schema | Ignored |
+| Columns of a foreign key | Significant, and each referencing column stays paired with its referenced column |
+
+The table and schema rules come from [`Pure.RelationalSchema.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.HashCodes).
+
 ## Dependencies
 
 - [`Pure.RelationalSchema.Storage.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Storage.Abstractions) — `ICell`, `IRow`, `IStoredTableDataSet`, `IStoredSchemaDataSet` interfaces
+- [`Pure.RelationalSchema.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.HashCodes) — hashes of tables, columns and schemas
 - [`Pure.HashCodes`](https://github.com/kudima03/Pure.HashCodes) — deterministic hash computation

@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Breaking:** every hash value changes, because `Pure.RelationalSchema.HashCodes` 4.0.0 hashes strings as UTF-16LE, prefixes aggregates with their type and keeps the column order of indexes and foreign keys. Hashes you stored with an earlier version no longer match: recompute them.
+- **Breaking:** `Equals` now throws `NotSupportedException` on `CellHash`, `RowHash`, `StoredTableDataSetHash` and `StoredSchemaDataSetHash`, as `GetHashCode` and `ToString` already did. Previously it returned `true`, `false` or threw, depending on the wrapped value. This also affects `==` and `!=` between two different instances. Compare hashes with `SequenceEqual` instead.
+- Updated `Pure.RelationalSchema.HashCodes` to 4.0.0 and `Pure.RelationalSchema.Storage.Abstractions` to 0.1.0-preview.4.3.0.
+
 ## [0.1.0-preview.2.3.0] — 2026-11-11
 
 ### Added

@@ -1,5 +1,6 @@
 using System.Collections;
 using Pure.Primitives.String;
+using Pure.RelationalSchema.Storage.Abstractions;
 using String = Pure.Primitives.String.String;
 
 namespace Pure.RelationalSchema.Storage.HashCodes.Tests;
@@ -10,7 +11,7 @@ public sealed record CellHashTests
     public void Determined()
     {
         Assert.Equal(
-            "F36353B82720379B6E942870062217530FDAA90C16DE9D2EC4A386A273A9AE0A",
+            "D66A81C42D02BCE24013F1123A83C593CAC1CDA3C856E09AA24E6AF538A6DC8A",
             Convert.ToHexString([.. new CellHash(new Cell(new String("Test value")))])
         );
     }
@@ -37,6 +38,23 @@ public sealed record CellHashTests
         }
 
         Assert.Equal(32, count);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        ICell cell = new Cell(new EmptyString());
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CellHash(cell).Equals(new CellHash(cell))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CellHash(new Cell(new EmptyString())).Equals(new object())
+        );
     }
 
     [Fact]
