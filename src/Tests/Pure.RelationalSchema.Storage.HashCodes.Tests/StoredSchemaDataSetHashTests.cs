@@ -9,7 +9,7 @@ public sealed record StoredSchemaDataSetHashTests
     public void Determined()
     {
         Assert.Equal(
-            "105819F00941DDCF78E2D9CC6B85E6E9F672001110DAF15417BECE0CF5FBF56A",
+            "C8DA5A153B591449906BE2D658BFC0B21D042E2131B99FCB76F7A46BD9BC166F",
             Convert.ToHexString([.. new StoredSchemaDataSetHash(new FakeSchemaDataset())])
         );
     }

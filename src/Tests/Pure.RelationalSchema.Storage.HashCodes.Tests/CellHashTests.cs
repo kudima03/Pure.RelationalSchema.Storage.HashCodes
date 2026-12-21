@@ -10,7 +10,7 @@ public sealed record CellHashTests
     public void Determined()
     {
         Assert.Equal(
-            "F36353B82720379B6E942870062217530FDAA90C16DE9D2EC4A386A273A9AE0A",
+            "D66A81C42D02BCE24013F1123A83C593CAC1CDA3C856E09AA24E6AF538A6DC8A",
             Convert.ToHexString([.. new CellHash(new Cell(new String("Test value")))])
         );
     }

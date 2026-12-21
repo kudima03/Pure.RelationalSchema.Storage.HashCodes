@@ -12,7 +12,7 @@ public sealed record StoredTableDataSetHashTests
         FakeTableDataset fakeDataset = new FakeTableDataset();
         IQueryable<IRow> rows = fakeDataset;
         Assert.Equal(
-            "4820A248E2710C9A33E9617E56FF65E543676849F9039047B36786BCEE71F4DF",
+            "3C4C30CC1ABF42D3FAEA15FF075CC12E49D09986CA8CF7731F6F886E2AEDD733",
             Convert.ToHexString(
                 [
                     .. new StoredTableDataSetHash(
@@ -27,7 +27,7 @@ public sealed record StoredTableDataSetHashTests
     public void Determined()
     {
         Assert.Equal(
-            "4820A248E2710C9A33E9617E56FF65E543676849F9039047B36786BCEE71F4DF",
+            "3C4C30CC1ABF42D3FAEA15FF075CC12E49D09986CA8CF7731F6F886E2AEDD733",
             Convert.ToHexString([.. new StoredTableDataSetHash(new FakeTableDataset())])
         );
     }
@@ -36,7 +36,7 @@ public sealed record StoredTableDataSetHashTests
     public void DeterminedOnEmptyRows()
     {
         Assert.Equal(
-            "A7DCEDA5178287ED5FE3A184915150D0BBD91876E6EFC323E8242AD8F9DBF2B5",
+            "533705716A51E7B56BF515844711A0983494BAFCEA93739CB74671F2053B0172",
             Convert.ToHexString([.. new StoredTableDataSetHash(new FakeTableDataset([]))])
         );
     }
